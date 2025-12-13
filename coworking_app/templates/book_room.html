@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card" style="max-width: 720px; margin: 16px auto;">
+    <h1>Book: {{ location.name }} / {{ room.name }}</h1>
+
+    <form action="/rooms/{{ room.id }}/book" method="post" class="form">
+      {% if me.role == 'TEAM' %}
+        <label>
+          <div class="label">Company</div>
+          <select name="company_id" required>
+            {% for c in companies %}
+              <option value="{{ c.id }}">{{ c.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      {% else %}
+        <div class="muted">Booking for: <strong>{{ company.name }}</strong></div>
+      {% endif %}
+
+      <label>
+        <div class="label">Title</div>
+        <input name="title" type="text" value="Team meeting" required />
+      </label>
+
+      <div class="grid-2">
+        <label>
+          <div class="label">Start</div>
+          <input name="start_at" type="datetime-local" required />
+        </label>
+        <label>
+          <div class="label">End</div>
+          <input name="end_at" type="datetime-local" required />
+        </label>
+      </div>
+
+      <div class="actions">
+        <button class="btn" type="submit">Create booking</button>
+        <a class="btn btn-ghost" href="/">Back</a>
+      </div>
+
+      <p class="muted">Rules: rooms cannot overlap; duration is deducted from the company’s dedicated hours for this location; cancel refunds the minutes.</p>
+    </form>
+  </div>
+{% endblock %}

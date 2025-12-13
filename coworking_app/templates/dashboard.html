@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="grid">
+    <section class="card">
+      <h2>Locations & rooms</h2>
+      {% for loc in locations %}
+        <div class="section">
+          <div class="section-title">
+            <strong>{{ loc.name }}</strong>
+            {% if me.role != 'TEAM' %}
+              <span class="muted">Remaining dedicated time: {{ (remaining_by_location.get(loc.id, 0) // 60) }}h {{ (remaining_by_location.get(loc.id, 0) % 60) }}m</span>
+            {% endif %}
+          </div>
+          <div class="room-list">
+            {% for room in rooms if room.location_id == loc.id %}
+              <div class="room">
+                <div>
+                  <div class="room-name">{{ room.name }}</div>
+                  <div class="muted">Capacity {{ room.capacity }}</div>
+                </div>
+                <a class="btn btn-small" href="/rooms/{{ room.id }}/book">Book</a>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+    </section>
+
+    <section class="card">
+      <h2>Bookings</h2>
+      {% if company_name %}
+        <div class="muted" style="margin-top:-8px;">Company: {{ company_name }}</div>
+      {% endif %}
+      <div style="overflow:auto;">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Room</th>
+              <th>Start</th>
+              <th>End</th>
+              <th>Title</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for b in bookings %}
+              <tr>
+                <td>#{{ b.id }}</td>
+                <td>{{ b.room.name }}</td>
+                <td>{{ b.start_at }}</td>
+                <td>{{ b.end_at }}</td>
+                <td>{{ b.title }}</td>
+                <td>
+                  <form action="/bookings/{{ b.id }}/cancel" method="post">
+                    <button class="btn btn-ghost btn-small" type="submit">Cancel</button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+            {% if bookings|length == 0 %}
+              <tr><td colspan="6" class="muted">No active bookings</td></tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  {% if me.role == 'TEAM' %}
+    <section class="card" style="margin-top: 16px;">
+      <h2>Dedicated hours (admin)</h2>
+      <p class="muted">Adjust dedicated minutes per company+location (positive to add, negative to subtract). This is stored in a ledger for auditability.</p>
+
+      <form action="/admin/hours/adjust" method="post" class="form-inline">
+        <label>
+          <div class="label">Company</div>
+          <select name="company_id" required>
+            {% for c in companies %}
+              <option value="{{ c.id }}">{{ c.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>
+          <div class="label">Location</div>
+          <select name="location_id" required>
+            {% for loc in locations %}
+              <option value="{{ loc.id }}">{{ loc.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>
+          <div class="label">Delta minutes</div>
+          <input name="delta_minutes" type="number" value="60" required />
+        </label>
+        <button class="btn" type="submit">Apply</button>
+      </form>
+
+      <div style="overflow:auto; margin-top: 12px;">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Location</th>
+              <th>Starting</th>
+              <th>Remaining</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for bank in hour_banks %}
+              <tr>
+                <td>{{ bank.company.name }}</td>
+                <td>{{ bank.location.name }}</td>
+                <td>{{ (bank.starting_minutes // 60) }}h {{ (bank.starting_minutes % 60) }}m</td>
+                <td>{{ (remaining_map.get(bank.id, 0) // 60) }}h {{ (remaining_map.get(bank.id, 0) % 60) }}m</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}
