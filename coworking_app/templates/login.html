@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card" style="max-width: 480px; margin: 48px auto;">
+    <h1>Login</h1>
+    <p class="muted">Demo users are available after seeding the database.</p>
+    <form action="/login" method="post" class="form">
+      <label>
+        <div class="label">Email</div>
+        <input name="email" type="email" placeholder="team@coworking.local" required />
+      </label>
+      <label>
+        <div class="label">Password</div>
+        <input name="password" type="password" placeholder="••••••••" required />
+      </label>
+      <button class="btn" type="submit">Sign in</button>
+    </form>
+  </div>
+{% endblock %}
