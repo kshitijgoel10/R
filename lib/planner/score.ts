@@ -62,6 +62,10 @@ export function scoreDish(dish: PlannerDish, ctx: PlanContext, allDishes: Planne
     reasons.push({ kind: "in_pantry", item: atHome });
   }
 
+  // Food already at home comes first (rule 6), so a dish that needs something
+  // that has run out drops back. It isn't ruled out: the family can still buy it.
+  if (dish.ingredients.some((i) => ctx.pantryOut.includes(i.toLowerCase()))) score -= 2;
+
   const eating = ctx.members.filter((m) => m.eats_dinner_at_home && !ctx.peopleOut.includes(m.id));
   const byGoal = new Map<Goal, string[]>();
   for (const m of eating) {

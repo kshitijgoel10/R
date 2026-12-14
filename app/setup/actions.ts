@@ -48,7 +48,7 @@ export async function saveTasteAnswers(input: unknown): Promise<{ ok: boolean }>
     return { ok: false };
   }
   // A draft dinner made before these answers is planned again on the next visit.
-  await dropFutureDrafts(supabase);
+  await dropFutureDrafts(supabase, household.id);
   return { ok: true };
 }
 
@@ -142,7 +142,7 @@ export async function saveEssentials(input: unknown): Promise<SaveEssentialsResu
   }
 
   // Draft dinners made with the old details are planned again on the next visit.
-  await dropFutureDrafts(supabase);
+  await dropFutureDrafts(supabase, (await ensureHousehold(supabase)).id);
   revalidatePath("/");
   revalidatePath("/setup/essentials");
   return { ok: true };

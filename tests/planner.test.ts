@@ -95,6 +95,14 @@ describe("scoring", () => {
     expect(reasonText(top)).toMatch(/^Paneer is already at home\./);
   });
 
+  it("drops a dish back when something it needs has run out", () => {
+    const curdRice = byName("Curd Rice");
+    const loved = { taste: { [curdRice.id]: { score: 1 as const, learned: 0 } } };
+    expect(scoreDish(curdRice, ctx({ ...loved, pantryOut: ["curd"] })).score).toBe(
+      scoreDish(curdRice, ctx(loved)).score - 2,
+    );
+  });
+
   it("leans warm and comforting when rain is likely", () => {
     const top = rankDishes(catalogue, ctx({ weather: { kind: "rain", maxTempC: 26 } }));
     for (const s of top) expect(s.dish.tags.some((t) => t === "rainy" || t === "comfort")).toBe(true);
