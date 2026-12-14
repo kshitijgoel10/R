@@ -6,8 +6,10 @@ import { publicEnv } from "@/lib/env";
 // Supabase client for Server Components and Server Functions. It acts as the
 // signed-in user (anon key + session cookie), so row-level security applies.
 export async function createClient() {
-  const { NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY } = publicEnv();
+  // Read cookies first: it marks the page as dynamic, so `next build` doesn't try
+  // to prerender it (and fail) when the Supabase settings aren't set at build time.
   const cookieStore = await cookies();
+  const { NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY } = publicEnv();
 
   return createServerClient(NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, {
     cookies: {
