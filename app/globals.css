@@ -289,3 +289,314 @@ input {
 .notice p {
   margin: 0;
 }
+
+/* Shared bits added for setup */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.button-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+a.link-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.link-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.row-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Taste */
+.topbar-eyebrow {
+  margin: 0;
+}
+
+.progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--stone);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--ink);
+  transition: width 200ms ease-out;
+}
+
+.progress-label {
+  margin-top: var(--space-2);
+  margin-bottom: var(--space-4);
+  font-variant-numeric: tabular-nums;
+}
+
+.taste-photo {
+  color: var(--muted);
+}
+
+.taste-photo-name {
+  font-size: 28px;
+  font-weight: 600;
+  opacity: 0.55;
+}
+
+.taste-card .muted.small:first-of-type {
+  margin-bottom: var(--space-2);
+}
+
+.taste-card .lede {
+  margin-top: var(--space-1);
+}
+
+.taste-ingredients {
+  margin-top: var(--space-3);
+}
+
+.choice-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+}
+
+.choice {
+  padding: 0 var(--space-2);
+}
+
+.choice[aria-pressed="true"] {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.choice-love[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--clay-pressed);
+}
+
+/* Essentials */
+.essentials {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  margin-top: var(--space-5);
+}
+
+.essentials section {
+  padding: var(--space-5) 0;
+  border-top: 1px solid var(--stone);
+}
+
+.section-title {
+  margin: 0 0 var(--space-3);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.people {
+  list-style: none;
+  margin: 0 0 var(--space-4);
+  padding: 0;
+}
+
+.person {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) 0 var(--space-4);
+}
+
+.person + .person {
+  border-top: 1px solid var(--stone);
+}
+
+.person-top {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.person-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.person-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.select {
+  appearance: none;
+  font-size: 17px;
+  /* Chevron drawn as an inline SVG (no gradients in this design). */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%236B655C' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-position: calc(100% - 16px) 50%;
+  background-size: 12px 8px;
+  background-repeat: no-repeat;
+  background-color: #fff;
+  padding-right: var(--space-6);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--stone);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.stepper-button {
+  width: var(--touch);
+  height: var(--touch);
+  border: 0;
+  background: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.stepper-button:disabled {
+  color: var(--stone);
+  cursor: default;
+}
+
+.stepper-value {
+  min-width: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.stepper-unit {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--leaf);
+}
+
+.summary {
+  margin-top: var(--space-3);
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 3px;
+  border-radius: var(--radius);
+  background: var(--sand);
+}
+
+.segmented-2 {
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: var(--space-3);
+}
+
+.segment {
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.segment[aria-checked="true"] {
+  background: #fff;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(28, 26, 23, 0.12);
+}
+
+.cook-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.input-time,
+.input-short {
+  max-width: 180px;
+}
+
+.days-field {
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.days-field legend {
+  padding: 0;
+  margin-bottom: var(--space-2);
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-1);
+}
+
+.day {
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--stone);
+  border-radius: 10px;
+  background: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.day[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+}
+
+.sticky-actions {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  padding: var(--space-4) 0 calc(var(--space-4) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--stone);
+  background: var(--paper);
+}
