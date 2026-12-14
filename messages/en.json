@@ -1,0 +1,33 @@
+{
+  "login": {
+    "headline": "Tomorrow's dinner, sorted tonight.",
+    "subline": "Log in with your mobile number. We'll send a 6-digit code by SMS.",
+    "phoneLabel": "Mobile number",
+    "phonePlaceholder": "98765 43210",
+    "sendCode": "Send code",
+    "sending": "Sending…",
+    "codeLabel": "6-digit code",
+    "codeSentTo": "Code sent to {phone}.",
+    "verify": "Log in",
+    "verifying": "Checking…",
+    "changeNumber": "Use a different number",
+    "errorPhone": "Enter a 10-digit Indian mobile number.",
+    "errorCode": "Enter the 6-digit code from the SMS.",
+    "errorSend": "We couldn't send the code. Please try again in a minute.",
+    "errorVerify": "That code didn't work. Check it, or ask for a new one."
+  },
+  "home": {
+    "eyebrow": "Tomorrow",
+    "emptyHeadline": "No dinner planned yet.",
+    "emptyBody": "Once you tell us who eats and what your family likes, tomorrow's dinner shows up here every evening.",
+    "setUp": "Set up your family",
+    "setUpSoon": "Family setup comes next",
+    "factRoti": "Roti",
+    "factTime": "Cook time",
+    "factBuy": "To buy",
+    "householdMissing": "We couldn't finish creating your household.",
+    "retry": "Try again",
+    "signOut": "Log out",
+    "signedInAs": "Logged in as {phone}"
+  }
+}

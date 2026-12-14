@@ -1,0 +1,291 @@
+/* Design tokens from CLAUDE.md. Clay is the primary colour: use it sparingly. */
+:root {
+  --clay: #b5502e;
+  --clay-pressed: #9a4325;
+  --ink: #1c1a17;
+  --muted: #6b655c;
+  --paper: #faf7f2;
+  --sand: #efe9df;
+  --stone: #e3dcd0;
+  --turmeric: #e9a23b; /* highlights only */
+  --leaf: #2f7a4f; /* done / on target */
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Roboto,
+    "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-deva: "Noto Sans Devanagari", var(--font-sans);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --radius: 12px;
+  --touch: 48px; /* at least 44px per CLAUDE.md */
+  --max-width: 480px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+:lang(hi) {
+  font-family: var(--font-deva);
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--turmeric);
+  outline-offset: 2px;
+}
+
+/* Layout */
+.screen {
+  min-height: 100dvh;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: calc(var(--space-6) + env(safe-area-inset-top)) var(--space-5)
+    calc(var(--space-6) + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+/* Type */
+.eyebrow {
+  margin: 0 0 var(--space-2);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--clay);
+}
+
+.headline {
+  margin: 0;
+  font-size: clamp(32px, 9vw, 40px);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.lede {
+  margin: var(--space-3) 0 0;
+  color: var(--muted);
+}
+
+.muted {
+  color: var(--muted);
+  margin: 0;
+}
+
+.small {
+  font-size: 14px;
+}
+
+.center {
+  text-align: center;
+}
+
+.error {
+  margin: 0;
+  color: var(--clay-pressed);
+  font-size: 15px;
+}
+
+/* Forms */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.field-label {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.input {
+  width: 100%;
+  min-height: var(--touch);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--stone);
+  border-radius: var(--radius);
+  background: #fff;
+  font-size: 20px;
+}
+
+.input:focus {
+  border-color: var(--ink);
+  outline: none;
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--clay);
+}
+
+.input-code {
+  letter-spacing: 0.4em;
+  font-variant-numeric: tabular-nums;
+}
+
+.phone-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.phone-prefix {
+  min-height: var(--touch);
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius);
+  background: var(--sand);
+  font-size: 20px;
+}
+
+/* Buttons: primary actions sit at the bottom of the screen */
+.actions,
+.bottom-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.bottom-actions {
+  margin-top: auto;
+  padding-top: var(--space-6);
+}
+
+.button {
+  width: 100%;
+  min-height: var(--touch);
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--clay);
+  color: var(--paper);
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:active {
+  background: var(--clay-pressed);
+}
+
+.button:disabled {
+  background: var(--stone);
+  color: var(--muted);
+  cursor: default;
+}
+
+.button-quiet {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--stone);
+}
+
+.button-quiet:active {
+  background: var(--sand);
+}
+
+.link-button {
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Home */
+.photo-placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  margin-bottom: var(--space-5);
+  border-radius: var(--radius);
+  background: var(--sand);
+  color: var(--stone);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: var(--space-5) 0 0;
+  border-top: 1px solid var(--stone);
+  border-bottom: 1px solid var(--stone);
+}
+
+.facts > div {
+  padding: var(--space-3) 0;
+}
+
+.facts > div + div {
+  padding-left: var(--space-3);
+  border-left: 1px solid var(--stone);
+}
+
+.facts dt {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: var(--space-1) 0 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.notice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--stone);
+}
+
+.notice p {
+  margin: 0;
+}
