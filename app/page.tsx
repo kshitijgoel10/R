@@ -1,15 +1,22 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { Suspense } from "react";
 import { getMyHousehold } from "@/lib/household";
 import { t, type Locale } from "@/lib/i18n";
 import { formatIndianMobile } from "@/lib/phone";
 import { loadSetupSummary } from "@/lib/setup/data";
 import { createClient } from "@/lib/supabase/server";
 import { retryHousehold, signOut } from "./actions";
+import { PlanningPlaceholder, Tomorrow } from "./tomorrow";
 
-// Home (tomorrow). There is no planner yet (milestone 3), so this shows either
-// the way into setup or, once the family is set up, a summary of it.
-export default async function HomePage() {
+// Home (tomorrow). Before setup, the way in; after it, tomorrow's dinner.
+// `?change=1` opens the Change sheet (the WhatsApp "Change" button links here).
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ change?: string }>;
+}) {
+  const { change } = await searchParams;
   const supabase = await createClient();
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) redirect("/login");
@@ -34,45 +41,28 @@ export default async function HomePage() {
         </form>
       </header>
 
-      <div className="photo-placeholder" aria-hidden="true">
-        <svg viewBox="0 0 120 72" width="120" height="72">
-          <path d="M10 20 h100 a50 38 0 0 1 -100 0 z" fill="none" stroke="currentColor" strokeWidth="3" />
-          <path d="M42 66 h36" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-        </svg>
-      </div>
-
       {summary ? (
         <>
-          <p className="eyebrow">{m("readyEyebrow")}</p>
-          <h1 className="headline">{m("readyHeadline")}</h1>
-          <p className="lede">{m("readyBody")}</p>
-
-          <dl className="facts">
-            <div>
-              <dt>{m("factPeople")}</dt>
-              <dd>{summary.people}</dd>
-            </div>
-            <div>
-              <dt>{m("factUsualRoti")}</dt>
-              <dd>{summary.usualRoti}</dd>
-            </div>
-            <div>
-              <dt>{m("factTaste")}</dt>
-              <dd>{summary.tasteAnswered}</dd>
-            </div>
-          </dl>
-
-          <div className="bottom-actions">
-            <Link href="/setup/essentials" className="button button-quiet button-link">
+          <Suspense fallback={<PlanningPlaceholder locale={locale} />}>
+            <Tomorrow supabase={supabase} locale={locale} openChange={change === "1"} />
+          </Suspense>
+          <div className="home-links">
+            <Link href="/setup/essentials" className="link-button">
               {m("editFamily")}
             </Link>
-            <Link href="/setup/taste?from=home" className="link-button center">
+            <Link href="/setup/taste?from=home" className="link-button">
               {m("redoTaste")}
             </Link>
           </div>
         </>
       ) : (
         <>
+          <div className="photo-placeholder" aria-hidden="true">
+            <svg viewBox="0 0 120 72" width="120" height="72">
+              <path d="M10 20 h100 a50 38 0 0 1 -100 0 z" fill="none" stroke="currentColor" strokeWidth="3" />
+              <path d="M42 66 h36" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+            </svg>
+          </div>
           <p className="eyebrow">{m("eyebrow")}</p>
           <h1 className="headline">{m("emptyHeadline")}</h1>
           <p className="lede">{m("emptyBody")}</p>
