@@ -1,6 +1,7 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { appName } from "@/lib/env";
+import { normalizeIngredient } from "@/lib/planner/ingredients";
 import { type PlanRow, getPlan, loadPlanData, updatePlan } from "@/lib/planner/service";
 import { speak } from "@/lib/tts";
 import { lastOutbound, recordInbound, reply } from "@/lib/whatsapp/outbox";
@@ -220,7 +221,8 @@ export async function recordOutOf(db: SupabaseClient, householdId: string, items
   const have = new Set((open ?? []).map((r) => String(r.item).toLowerCase()));
   const { error: pErr } = await db
     .from("pantry_signals")
-    .insert(items.map((item) => ({ household_id: householdId, item, state: "out", source: "cook_reply" })));
+    // The planner reads catalogue names ("curd"); the shopping list keeps her words ("दही").
+    .insert(items.map((item) => ({ household_id: householdId, item: normalizeIngredient(item), state: "out", source: "cook_reply" })));
   if (pErr) throw pErr;
   const fresh = items.filter((i) => !have.has(i));
   if (fresh.length) {

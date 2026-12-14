@@ -4,6 +4,7 @@ import { chooseDinner } from "@/lib/ai/choose";
 import { dinnerModelCall } from "@/lib/ai/client";
 import { eveningWeather } from "@/lib/weather";
 import { addDays, longDate, todayIn, weekdayOf } from "./dates";
+import { normalizeIngredient } from "./ingredients";
 import { makePlates, type Plates } from "./plates";
 import { reasonFacts, reasonText } from "./reason";
 import { rankDishes } from "./score";
@@ -86,7 +87,8 @@ export async function loadPlanData(supabase: SupabaseClient, householdId?: strin
   const pantryIn: string[] = [];
   const pantryOut: string[] = [];
   for (const p of must(pantry) ?? []) {
-    const item = String(p.item).trim().toLowerCase();
+    // Older rows and the cook's replies may be in Hindi or Hinglish.
+    const item = normalizeIngredient(String(p.item));
     if (seen.has(item)) continue;
     seen.add(item);
     (p.state === "in" ? pantryIn : pantryOut).push(item);

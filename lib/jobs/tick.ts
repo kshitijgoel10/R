@@ -1,5 +1,6 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { normalizeIngredient } from "@/lib/planner/ingredients";
 import { type PlanData, type PlanRow, ensurePlan, loadPlanData, planFor } from "@/lib/planner/service";
 import { sendOnce } from "@/lib/whatsapp/outbox";
 import type { WhatsAppProvider } from "@/lib/whatsapp/types";
@@ -44,7 +45,12 @@ export async function openShoppingItems(db: SupabaseClient, householdId: string)
 
 export function toBuyFor(data: PlanData, dishId: string | null, shopping: string[]): string[] {
   const dish = data.dishes.find((d) => d.id === dishId);
-  const missing = dish ? dish.ingredients.filter((i) => data.pantryOut.includes(i.toLowerCase())) : [];
+  // The shopping list keeps the cook's words ("दही"); skip a missing ingredient
+  // ("curd") that is already on it under another name.
+  const listed = new Set(shopping.map(normalizeIngredient));
+  const missing = dish
+    ? dish.ingredients.filter((i) => data.pantryOut.includes(i.toLowerCase()) && !listed.has(normalizeIngredient(i)))
+    : [];
   return [...new Set([...shopping, ...missing])];
 }
 

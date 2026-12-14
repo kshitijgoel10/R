@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
+import { notifyCookOfChange } from "@/lib/jobs/cook-update";
 import { whyNot } from "@/lib/planner/filter";
 import { reasonText } from "@/lib/planner/reason";
 import { scoreDish } from "@/lib/planner/score";
@@ -70,6 +71,7 @@ export async function swapDish(id: string, dishId: string, m: Mood | null): Prom
     reason: reasonText(scoreDish(dish, ctx, s.data.dishes)),
   });
   await logEvent(s.supabase, s.plan, "swapped", { from: s.plan.dish_id, to: dish.id, mood: parsedMood.data });
+  await notifyCookOfChange(s.plan.id);
   revalidatePath("/");
   return { ok: true };
 }
@@ -86,6 +88,7 @@ export async function setEatingOut(id: string, memberIds: string[]): Promise<Res
   // "back_home": nobody is out any more (e.g. "Plan dinner at home after all").
   const kind = everyone ? "skipped" : out.length > 0 ? "eating_out" : "back_home";
   await logEvent(s.supabase, s.plan, kind, { members: out });
+  await notifyCookOfChange(s.plan.id);
   revalidatePath("/");
   return { ok: true };
 }
@@ -96,6 +99,7 @@ export async function setGuests(id: string, count: number): Promise<Result> {
   if (!s || !parsed.success) return { ok: false };
   await updatePlan(s.supabase, s.data, s.plan, { guests: parsed.data });
   await logEvent(s.supabase, s.plan, "guests", { count: parsed.data });
+  await notifyCookOfChange(s.plan.id);
   revalidatePath("/");
   return { ok: true };
 }
