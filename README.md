@@ -5,7 +5,14 @@ in one tap at 9 PM, the cook gets the menu on WhatsApp in Hindi, and groceries
 follow. The brief is in `CLAUDE.md` and `docs/`; milestones are in
 `docs/BUILD_PLAN.md`.
 
-**Status:** milestone 2 (setup): after login, "Set up your family" runs the
+**Status:** milestone 3 (planner): Home shows tomorrow's dinner, made the first
+time someone opens it: hard rules and scoring in `lib/planner/`, Claude picks one
+of the top 3 and writes the reason (`lib/ai/`), weather by PIN code
+(`lib/weather/`), and a Change sheet (moods, 3 options, eating out, guests).
+Without `ANTHROPIC_API_KEY` or `OPENWEATHER_API_KEY` the planner still works,
+using its own top pick and no weather.
+
+Milestone 2 (setup): after login, "Set up your family" runs the
 Taste swipe (20 dishes → `taste_scores`) and Essentials (people with roti
 steppers, who cooks, egg days, PIN code → `members`, `cooks`, `food_rules`,
 `households`). Home then shows a summary. Milestone 1 gave the Next.js PWA,
@@ -42,7 +49,7 @@ To try it on your phone on the same Wi-Fi, open `http://<your computer's IP>:300
 ## Checks
 
 ```sh
-npm test          # Vitest: phone parsing, dish catalogue, Hindi/English strings, setup rules
+npm test          # Vitest: phone parsing, dish catalogue, Hindi/English strings, setup rules, planner rules, AI fallback, weather
 npm run lint
 npm run typecheck
 npm run build

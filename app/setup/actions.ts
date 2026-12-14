@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { ensureHousehold } from "@/lib/household";
+import { dropFutureDrafts } from "@/lib/planner/service";
 import {
   type FieldErrors,
   type MemberRow,
@@ -46,6 +47,8 @@ export async function saveTasteAnswers(input: unknown): Promise<{ ok: boolean }>
     console.error("saveTasteAnswers failed", error.message);
     return { ok: false };
   }
+  // A draft dinner made before these answers is planned again on the next visit.
+  await dropFutureDrafts(supabase);
   return { ok: true };
 }
 
@@ -138,6 +141,8 @@ export async function saveEssentials(input: unknown): Promise<SaveEssentialsResu
     return { ok: false };
   }
 
+  // Draft dinners made with the old details are planned again on the next visit.
+  await dropFutureDrafts(supabase);
   revalidatePath("/");
   revalidatePath("/setup/essentials");
   return { ok: true };
