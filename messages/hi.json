@@ -115,8 +115,8 @@
     "l6": "शनिवार"
   },
   "plan": {
-    "eyebrow": "कल · {date}",
-    "planning": "कल का डिनर तय कर रहे हैं…",
+    "eyebrow": "{day} · {date}",
+    "planning": "खाना तय हो रहा है…",
     "factRoti": "रोटी",
     "factTime": "बनाने का समय",
     "factBuy": "ख़रीदना है",
@@ -129,12 +129,12 @@
     "looksGood": "ठीक है",
     "change": "बदलें",
     "confirmed": "तय हो गया। कुक को यही मेन्यू जाएगा।",
-    "eatingOutHeadline": "कल बाहर खाना है।",
-    "eatingOutBody": "घर पर डिनर नहीं बनेगा, और कुक को मेन्यू नहीं भेजा जाएगा।",
+    "eatingOutHeadline": "घर पर खाना नहीं।",
+    "eatingOutBody": "सब बाहर खा रहे हैं, इसलिए कुक को मेन्यू नहीं भेजा जाएगा।",
     "planAfterAll": "घर पर ही डिनर बनाएँ",
     "noPlanHeadline": "कोई ऐसी डिश नहीं मिली जो सब नियमों में फ़िट हो।",
     "noPlanBody": "परिवार के नियमों ने हर डिश हटा दी। नापसंद चीज़ें और व्रत के दिन देखें।",
-    "sheetTitle": "कल का डिनर बदलें",
+    "sheetTitle": "यह खाना बदलें",
     "close": "बंद करें",
     "moodTitle": "आज मन है",
     "mood_lighter": "हल्का",
@@ -152,7 +152,12 @@
     "save": "सेव करें",
     "saveError": "सेव नहीं हो पाया। फिर कोशिश करें।",
     "editFamily": "परिवार बदलें",
-    "riceInstead": "चावल के साथ"
+    "riceInstead": "चावल के साथ",
+    "dayTonight": "आज रात",
+    "dayTomorrow": "कल",
+    "navWeek": "यह हफ़्ता",
+    "navTonight": "आज रात",
+    "navTomorrow": "कल"
   },
   "whatsapp": {
     "eyebrow": "WhatsApp",
@@ -175,5 +180,16 @@
     "notReady": "WhatsApp अभी ऐप से जुड़ा नहीं है, इसलिए अभी कुछ नहीं भेजा जाता।",
     "back": "वापस",
     "manage": "WhatsApp मैसेज"
+  },
+  "week": {
+    "eyebrow": "यह हफ़्ता",
+    "headline": "अगले 7 दिन का खाना।",
+    "lede": "आज रात और कल का खाना रात 10 बजे तक तय हो जाता है। बाकी दिन पहला ड्राफ़्ट हैं: वे बदल सकते हैं, और आप उन्हें बदल सकते हैं।",
+    "statusConfirmed": "तय",
+    "statusChanged": "आपने बदला",
+    "statusDraft": "ड्राफ़्ट",
+    "statusSkipped": "बाहर खाना",
+    "noPlan": "कुछ नहीं जमा",
+    "back": "वापस"
   }
 }

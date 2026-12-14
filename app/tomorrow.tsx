@@ -2,29 +2,37 @@ import Link from "next/link";
 import { type Locale, t } from "@/lib/i18n";
 import { longDate, weekdayOf } from "@/lib/planner/dates";
 import { makePlates } from "@/lib/planner/plates";
-import { ensurePlan, loadPlanData, tomorrowFor } from "@/lib/planner/service";
+import { ensurePlan, loadPlanData, tomorrowFor, todayFor, weekFor } from "@/lib/planner/service";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { PlanControls } from "./plan-controls";
 
 type Key = Parameters<typeof t<"plan">>[2];
 
-// Tomorrow's dinner. Made the first time anyone opens Home for that day.
+// One day's dinner: tomorrow by default, or any day this week (`?date=`).
+// Made the first time anyone opens it. Tonight and tomorrow get the full plan
+// (Claude's pick, weather); later days a quick first draft.
 export async function Tomorrow({
   supabase,
   locale,
   openChange,
+  date: requested,
 }: {
   supabase: SupabaseClient;
   locale: Locale;
   openChange: boolean;
+  date?: string;
 }) {
   const m = (key: Key, vars?: Record<string, string>) => t(locale, "plan", key, vars);
   const data = await loadPlanData(supabase);
   if (!data) return null;
-  const date = tomorrowFor(data.household);
-  const plan = await ensurePlan(supabase, data, date);
+  const tomorrow = tomorrowFor(data.household);
+  const today = todayFor(data.household);
+  if (requested === "today") requested = today;
+  const date = requested && weekFor(data.household).includes(requested) ? requested : tomorrow;
+  const plan = await ensurePlan(supabase, data, date, { draft: date > tomorrow });
   const dish = plan?.dish_id ? data.dishes.find((d) => d.id === plan.dish_id) : undefined;
-  const eyebrow = m("eyebrow", { date: longDate(date) });
+  const day = date === today ? m("dayTonight") : date === tomorrow ? m("dayTomorrow") : null;
+  const eyebrow = day ? m("eyebrow", { day, date: longDate(date) }) : longDate(date);
 
   if (!plan || !dish) {
     return (

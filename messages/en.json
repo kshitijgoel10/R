@@ -115,8 +115,8 @@
     "l6": "Saturday"
   },
   "plan": {
-    "eyebrow": "Tomorrow · {date}",
-    "planning": "Planning tomorrow's dinner…",
+    "eyebrow": "{day} · {date}",
+    "planning": "Planning dinner…",
     "factRoti": "Roti",
     "factTime": "Cook time",
     "factBuy": "To buy",
@@ -129,12 +129,12 @@
     "looksGood": "Looks good",
     "change": "Change",
     "confirmed": "Confirmed. The cook will get this menu.",
-    "eatingOutHeadline": "Eating out tomorrow.",
-    "eatingOutBody": "No dinner is planned at home, and the cook won't be sent a menu.",
+    "eatingOutHeadline": "No dinner at home.",
+    "eatingOutBody": "Everyone is eating out, so the cook won't be sent a menu.",
     "planAfterAll": "Plan dinner at home after all",
     "noPlanHeadline": "We couldn't find a dinner that fits.",
     "noPlanBody": "Every dish was ruled out by your family's rules. Check dislikes and fasting days.",
-    "sheetTitle": "Change tomorrow's dinner",
+    "sheetTitle": "Change this dinner",
     "close": "Close",
     "moodTitle": "In the mood for",
     "mood_lighter": "Lighter",
@@ -152,7 +152,12 @@
     "save": "Save",
     "saveError": "We couldn't save that. Try again.",
     "editFamily": "Edit family",
-    "riceInstead": "With rice"
+    "riceInstead": "With rice",
+    "dayTonight": "Tonight",
+    "dayTomorrow": "Tomorrow",
+    "navWeek": "This week",
+    "navTonight": "Tonight",
+    "navTomorrow": "Tomorrow"
   },
   "whatsapp": {
     "eyebrow": "WhatsApp",
@@ -175,5 +180,16 @@
     "notReady": "WhatsApp isn't connected to the app yet, so nothing is sent for now.",
     "back": "Back",
     "manage": "WhatsApp messages"
+  },
+  "week": {
+    "eyebrow": "This week",
+    "headline": "Dinners for the next 7 days.",
+    "lede": "Tonight and tomorrow are set by 10 PM. Later days are a first draft: they can still change, and you can change them.",
+    "statusConfirmed": "Confirmed",
+    "statusChanged": "Changed by you",
+    "statusDraft": "Draft",
+    "statusSkipped": "Eating out",
+    "noPlan": "Nothing fits",
+    "back": "Back"
   }
 }

@@ -14,9 +14,9 @@ import { PlanningPlaceholder, Tomorrow } from "./tomorrow";
 export default async function HomePage({
   searchParams,
 }: {
-  searchParams: Promise<{ change?: string }>;
+  searchParams: Promise<{ change?: string; date?: string }>;
 }) {
-  const { change } = await searchParams;
+  const { change, date } = await searchParams;
   const supabase = await createClient();
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) redirect("/login");
@@ -43,8 +43,19 @@ export default async function HomePage({
 
       {summary ? (
         <>
-          <Suspense fallback={<PlanningPlaceholder locale={locale} />}>
-            <Tomorrow supabase={supabase} locale={locale} openChange={change === "1"} />
+          <nav className="day-nav" aria-label={t(locale, "plan", "navWeek")}>
+            <Link href="/?date=today" className="link-button">
+              {t(locale, "plan", "navTonight")}
+            </Link>
+            <Link href="/" className="link-button">
+              {t(locale, "plan", "navTomorrow")}
+            </Link>
+            <Link href="/week" className="link-button">
+              {t(locale, "plan", "navWeek")}
+            </Link>
+          </nav>
+          <Suspense key={date ?? "tomorrow"} fallback={<PlanningPlaceholder locale={locale} />}>
+            <Tomorrow supabase={supabase} locale={locale} openChange={change === "1"} date={date} />
           </Suspense>
           <div className="home-links">
             <Link href="/setup/essentials" className="link-button">

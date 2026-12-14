@@ -105,6 +105,16 @@ export async function loadPlanData(supabase: SupabaseClient, householdId?: strin
   };
 }
 
+export function todayFor(household: Household): string {
+  return todayIn(household.timezone || "Asia/Kolkata");
+}
+
+// Today and the next 6 days: the dates the app plans and lets the family change.
+export function weekFor(household: Household): string[] {
+  const today = todayFor(household);
+  return Array.from({ length: 7 }, (_, i) => addDays(today, i));
+}
+
 export function tomorrowFor(household: Household): string {
   return addDays(todayIn(household.timezone || "Asia/Kolkata"), 1);
 }
@@ -164,7 +174,7 @@ function weatherWords(w: Weather | null): string | null {
 
 // Choose a dish for `date`: rules and scores in code, then the model picks one of
 // the top 3 and writes the reason. Without a key, or if it fails, the top dish.
-async function choose(ctx: PlanContext, data: PlanData): Promise<{ top: ScoredDish; reason: string } | null> {
+async function choose(ctx: PlanContext, data: PlanData, useModel = true): Promise<{ top: ScoredDish; reason: string } | null> {
   const ranked = rankDishes(data.dishes, ctx, 3);
   if (ranked.length === 0) return null;
   const eating = ctx.members.filter((m) => m.eats_dinner_at_home && !ctx.peopleOut.includes(m.id));
@@ -177,7 +187,7 @@ async function choose(ctx: PlanContext, data: PlanData): Promise<{ top: ScoredDi
       candidates: ranked.map((s) => ({ id: s.dish.id, name: s.dish.name_en, minutes: s.dish.minutes, facts: reasonFacts(s) })),
     },
     { dish_id: ranked[0].dish.id, reason: reasonText(ranked[0]) },
-    dinnerModelCall(),
+    useModel ? dinnerModelCall() : null,
   );
   const top = ranked.find((s) => s.dish.id === result.dish_id) ?? ranked[0];
   return { top, reason: result.reason };
@@ -185,14 +195,21 @@ async function choose(ctx: PlanContext, data: PlanData): Promise<{ top: ScoredDi
 
 // Tomorrow's plan, made the first time someone looks. Safe to run twice at once:
 // the (household, date, meal) unique key keeps one row, and both readers get it.
-export async function ensurePlan(supabase: SupabaseClient, data: PlanData, date: string): Promise<PlanRow | null> {
+// draft: a first pick for a later day in the week view. No model call and no
+// weather (the forecast only reaches a few days), so a whole week stays quick.
+export async function ensurePlan(
+  supabase: SupabaseClient,
+  data: PlanData,
+  date: string,
+  opts: { draft?: boolean } = {},
+): Promise<PlanRow | null> {
   const existing = await planFor(supabase, data.household.id, date);
   if (existing) return existing;
   if (data.members.length === 0) return null;
 
-  const weather = await eveningWeather(data.household.pin_code, date);
+  const weather = opts.draft ? null : await eveningWeather(data.household.pin_code, date);
   const ctx = await buildContext(supabase, data, date, { weather });
-  const chosen = await choose(ctx, data);
+  const chosen = await choose(ctx, data, !opts.draft);
   if (!chosen) return null;
   const plates = makePlates(chosen.top.dish, ctx);
 
@@ -221,6 +238,10 @@ export async function planFor(supabase: SupabaseClient, householdId: string, dat
       .eq("household_id", householdId)
       .eq("plan_date", date)
       .eq("meal", "dinner")
+      // Next.js memoizes identical GETs during a render, so the read after
+      // ensurePlan's insert would return the earlier "not found". A fresh
+      // signal opts this query out.
+      .abortSignal(new AbortController().signal)
       .maybeSingle(),
   ) as PlanRow | null;
 }

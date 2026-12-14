@@ -766,3 +766,54 @@ a.link-button {
   width: 100%;
   height: 100%;
 }
+
+/* Week */
+.day-nav {
+  display: flex;
+  gap: var(--space-4, 16px);
+  margin-bottom: var(--space-3, 12px);
+}
+.week-list {
+  list-style: none;
+  margin: var(--space-4, 16px) 0 0;
+  padding: 0;
+}
+.week-list li + li {
+  border-top: 1px solid var(--stone);
+}
+.week-day {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  padding: 14px 0;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.week-date {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 14px;
+}
+.week-dish {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.week-meta {
+  grid-column: 1;
+  color: var(--muted);
+  font-family: var(--font-deva);
+  font-size: 15px;
+}
+.week-status {
+  grid-column: 2;
+  grid-row: 2 / span 2;
+  align-self: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+.week-status-confirmed,
+.week-status-changed {
+  color: var(--leaf);
+}
