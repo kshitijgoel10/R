@@ -5,8 +5,11 @@ in one tap at 9 PM, the cook gets the menu on WhatsApp in Hindi, and groceries
 follow. The brief is in `CLAUDE.md` and `docs/`; milestones are in
 `docs/BUILD_PLAN.md`.
 
-**Status:** milestone 1 (skeleton): Next.js PWA, Supabase schema, phone OTP
-login, 60-dish catalogue.
+**Status:** milestone 2 (setup): after login, "Set up your family" runs the
+Taste swipe (20 dishes → `taste_scores`) and Essentials (people with roti
+steppers, who cooks, egg days, PIN code → `members`, `cooks`, `food_rules`,
+`households`). Home then shows a summary. Milestone 1 gave the Next.js PWA,
+Supabase schema, phone OTP login and the 60-dish catalogue.
 
 ## Run it on your computer
 
@@ -39,7 +42,7 @@ To try it on your phone on the same Wi-Fi, open `http://<your computer's IP>:300
 ## Checks
 
 ```sh
-npm test          # Vitest: phone parsing, dish catalogue, Hindi/English strings
+npm test          # Vitest: phone parsing, dish catalogue, Hindi/English strings, setup rules
 npm run lint
 npm run typecheck
 npm run build
