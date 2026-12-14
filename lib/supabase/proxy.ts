@@ -2,7 +2,8 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { publicEnv } from "@/lib/env";
 
-const PUBLIC_PATHS = ["/login"];
+// API routes check their own secret (cron) or signature (WhatsApp webhook).
+const PUBLIC_PATHS = ["/login", "/api/cron", "/api/whatsapp"];
 
 // Refreshes the Supabase session cookie and sends signed-out visitors to /login.
 export async function updateSession(request: NextRequest) {

@@ -746,3 +746,23 @@ a.link-button {
   font-size: 17px;
   font-weight: 600;
 }
+
+/* WhatsApp settings */
+.wa-section {
+  border-top: 1px solid var(--stone);
+  padding: 20px 0;
+  display: grid;
+  gap: 12px;
+}
+.wa-section > *,
+.wa-section > form > * {
+  margin: 0;
+}
+.wa-qr {
+  width: 200px;
+  height: 200px;
+}
+.wa-qr svg {
+  width: 100%;
+  height: 100%;
+}

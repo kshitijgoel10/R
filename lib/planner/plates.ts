@@ -3,6 +3,29 @@ import type { PlanContext, PlannerDish } from "./types";
 
 export const ROTI_PER_GUEST = 2;
 
+// Plate notes in English (app) and Hindi (cook's message). Stored in English with
+// the plan; the cook's message maps them back with plateNoteHi().
+export const PLATE_NOTES = {
+  lessRoti: { en: "One less roti, extra salad or sabzi", hi: "एक रोटी कम, सलाद या सब्ज़ी ज़्यादा" },
+  lessRice: { en: "Half the rice, extra salad or sabzi", hi: "आधा चावल, सलाद या सब्ज़ी ज़्यादा" },
+  curdOrEgg: { en: "Add a katori of curd, or an egg", hi: "एक कटोरी दही या एक अंडा" },
+  curdOrDal: { en: "Add a katori of curd or extra dal", hi: "एक कटोरी दही या थोड़ी ज़्यादा दाल" },
+  toddlerSpicy: {
+    en: "No chilli, soft. Take their portion out before the tadka",
+    hi: "मिर्च नहीं, नरम। तड़के से पहले उनका हिस्सा निकाल लें",
+  },
+  toddler: {
+    en: "Soft, no chilli. Take their portion out before the tadka",
+    hi: "नरम, मिर्च नहीं। तड़के से पहले उनका हिस्सा निकाल लें",
+  },
+  lowSalt: { en: "Less salt in their portion", hi: "उनके हिस्से में नमक कम" },
+  lowSugar: { en: "No sweet add-ons", hi: "मीठा नहीं" },
+} as const;
+
+export function plateNoteHi(en: string): string | null {
+  return Object.values(PLATE_NOTES).find((n) => n.en === en)?.hi ?? null;
+}
+
 export type Plate = { memberId: string; name: string; roti: number | null; notes: string[] };
 export type Plates = { rotiTotal: number; plates: Plate[] };
 
@@ -23,24 +46,22 @@ export function makePlates(
       case "lose_weight":
         if (roti !== null && roti > 0) {
           roti -= 1;
-          notes.push("One less roti, extra salad or sabzi");
-        } else notes.push("Half the rice, extra salad or sabzi");
+          notes.push(PLATE_NOTES.lessRoti.en);
+        } else notes.push(PLATE_NOTES.lessRice.en);
         break;
       case "more_protein":
-        notes.push(egg ? "Add a katori of curd, or an egg" : "Add a katori of curd or extra dal");
+        notes.push(egg ? PLATE_NOTES.curdOrEgg.en : PLATE_NOTES.curdOrDal.en);
         break;
       case "toddler":
         notes.push(
-          spicy
-            ? "No chilli, soft. Take their portion out before the tadka"
-            : "Soft, no chilli. Take their portion out before the tadka",
+          spicy ? PLATE_NOTES.toddlerSpicy.en : PLATE_NOTES.toddler.en,
         );
         break;
       case "low_salt":
-        notes.push("Less salt in their portion");
+        notes.push(PLATE_NOTES.lowSalt.en);
         break;
       case "low_sugar":
-        notes.push("No sweet add-ons");
+        notes.push(PLATE_NOTES.lowSugar.en);
         break;
       case "none":
         break;

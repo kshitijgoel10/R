@@ -21,11 +21,11 @@ AI meal planning for Indian households. The family approves tomorrow's food in o
 ## Stack
 - Next.js (App Router, TypeScript), installable PWA, mobile-first
 - Supabase: Postgres, phone OTP auth, row-level security per household
-- WhatsApp Business Cloud API through a BSP (Interakt, WATI or Gupshup). Wrap it in `lib/whatsapp/` behind one interface so the provider can change.
+- WhatsApp Business Cloud API, called directly at Meta (chosen over a BSP for the pilot). Wrapped in `lib/whatsapp/` behind one interface so the provider can change; `WHATSAPP_PROVIDER` unset = dry run.
 - Claude API (Anthropic SDK) for plan generation, swaps and Hindi message text. All prompts live in `lib/ai/prompts/`.
 - Hindi text-to-speech for the cook's voice note, behind `lib/tts/`
 - OpenWeather (by PIN code) in `lib/weather/`
-- Vercel hosting, Vercel Cron for the 4 PM cook job and the 9 PM family job
+- Vercel hosting. One idempotent tick (`/api/cron/tick`) runs every 10 minutes and does the 9 PM family job, the 10 PM lock and the cook job; it's triggered by Supabase pg_cron because Vercel Hobby cron only runs daily (`docs/SCHEDULING.md`)
 
 ## Design system
 - Colours: clay `#B5502E` (primary, sparingly), ink `#1C1A17`, muted `#6B655C`, paper `#FAF7F2`, sand `#EFE9DF`, stone `#E3DCD0`, turmeric `#E9A23B` (highlights only), leaf `#2F7A4F` (done/on target)

@@ -1,5 +1,7 @@
 # WhatsApp message templates
 
+> **Superseded for submission.** The versions to submit to Meta are in the approval pack (https://claude.ai/artifact/LppFvAuLTTh47BEvdY8jLW) and, as code, in `lib/whatsapp/templates.ts`. They fix bodies that start or end with a variable, add an "आवाज़ में सुनें" button (audio can only be sent after she replies), and make `cook_intro` a fallback: the cook messages first from the family's QR code. The text below is the original brief.
+
 Messages that start a conversation (outside the 24-hour window) must be pre-approved templates. Submit these early: approval can take time. Use the "Utility" category. Variables are `{{1}}`, `{{2}}`, and so on. Exact rules and pricing come from Meta and your provider; check their current docs.
 
 ## family_tomorrow_dinner (en, with header image)

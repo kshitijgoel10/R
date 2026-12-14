@@ -53,6 +53,9 @@ export default async function HomePage({
             <Link href="/setup/taste?from=home" className="link-button">
               {m("redoTaste")}
             </Link>
+            <Link href="/whatsapp" className="link-button">
+              {t(locale, "whatsapp", "manage")}
+            </Link>
           </div>
         </>
       ) : (

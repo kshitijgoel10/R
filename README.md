@@ -5,7 +5,15 @@ in one tap at 9 PM, the cook gets the menu on WhatsApp in Hindi, and groceries
 follow. The brief is in `CLAUDE.md` and `docs/`; milestones are in
 `docs/BUILD_PLAN.md`.
 
-**Status:** milestone 3 (planner): Home shows tomorrow's dinner, made the first
+**Status:** milestone 4 (WhatsApp loop): one tick every 10 minutes
+(`/api/cron/tick`, see `docs/SCHEDULING.md`) sends the 9 PM family message,
+confirms plans at 10 PM when nobody replied, and sends the cook her Hindi menu
+before she arrives. Replies come in at `/api/whatsapp/webhook`: OK / Change from
+the family; yes, "something's out" and "play voice note" from the cook. The
+WhatsApp page in the app switches your 9 PM message on and shows the cook a QR
+code to connect. Without `WHATSAPP_PROVIDER=meta` everything is a dry run.
+
+Milestone 3 (planner): Home shows tomorrow's dinner, made the first
 time someone opens it: hard rules and scoring in `lib/planner/`, Claude picks one
 of the top 3 and writes the reason (`lib/ai/`), weather by PIN code
 (`lib/weather/`), and a Change sheet (moods, 3 options, eating out, guests).

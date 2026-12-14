@@ -153,5 +153,27 @@
     "saveError": "We couldn't save that. Try again.",
     "editFamily": "Edit family",
     "riceInstead": "With rice"
+  },
+  "whatsapp": {
+    "eyebrow": "WhatsApp",
+    "headline": "Dinner plans on WhatsApp.",
+    "lede": "One message at 9 PM with tomorrow's dinner. Reply OK or Change; no reply by 10 PM means the plan goes ahead.",
+    "familyTitle": "Your nightly message",
+    "familyOn": "On. {app} sends tomorrow's dinner to {phone} every night at 9 PM.",
+    "familyOff": "Off. Nothing is sent to your WhatsApp.",
+    "turnOn": "Send me the 9 PM message",
+    "turnOff": "Stop the 9 PM message",
+    "consentNote": "You agree to get one WhatsApp message a day from {app}. Reply STOP any time.",
+    "cookTitle": "The cook's message",
+    "noCook": "No cook added. Add one in Edit family if someone cooks for you.",
+    "cookConnected": "{name} gets the menu at {time}, in Hindi with a voice note.",
+    "cookSaidNo": "{name} said no to messages. Ask her, and she can scan the code again.",
+    "cookNotConnected": "{name} isn't connected yet. She needs to send us one message first, so WhatsApp lets us write to her.",
+    "cookScan": "Ask her to scan this with her phone camera and press Send.",
+    "sendCookLink": "Send {name} the link on WhatsApp",
+    "cookLinkText": "नमस्ते {name} जी, आज का खाना रोज़ WhatsApp पर पाने के लिए यह लिंक खोलें और नमस्ते भेजें: {link}",
+    "notReady": "WhatsApp isn't connected to the app yet, so nothing is sent for now.",
+    "back": "Back",
+    "manage": "WhatsApp messages"
   }
 }
