@@ -83,7 +83,9 @@ export async function setEatingOut(id: string, memberIds: string[]): Promise<Res
   const everyone = home.length > 0 && out.length === home.length;
   const status = everyone ? "skipped" : s.plan.status === "skipped" ? "changed" : s.plan.status;
   await updatePlan(s.supabase, s.data, s.plan, { people_out: out, status });
-  await logEvent(s.supabase, s.plan, everyone ? "skipped" : "eating_out", { members: out });
+  // "back_home": nobody is out any more (e.g. "Plan dinner at home after all").
+  const kind = everyone ? "skipped" : out.length > 0 ? "eating_out" : "back_home";
+  await logEvent(s.supabase, s.plan, kind, { members: out });
   revalidatePath("/");
   return { ok: true };
 }
